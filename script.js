@@ -1,5 +1,5 @@
 // Address of the backend
-const API_URL = "http://127.0.0.1:8000/books";
+const API_URL = "/books";
 
 // Remembers which book is open in the edit form (null means none)
 let editingBookId = null;
