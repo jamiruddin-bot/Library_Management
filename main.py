@@ -9,10 +9,13 @@ from controller.library_controller import router
 from database import Base, engine
 from repository.library_database import LibraryDatabase
 
-# Stop here if MySQL is not reachable (a helpful message is already printed)
+# Stop here if the database is not reachable (a helpful message is already printed)
 database = LibraryDatabase()
 if not database.check_connection():
     sys.exit(1)
+
+# Create the "books" table if it does not exist, then add the sample books
+Base.metadata.create_all(engine)
 database.add_sample_books()
 
 app = FastAPI(title="Community Library")
@@ -23,10 +26,8 @@ app.add_middleware(
 )
 app.include_router(router)
 
-if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
 
-
+# Send the frontend files to the browser
 @app.get("/", include_in_schema=False)
 def home_page():
     return FileResponse("index.html")
@@ -42,5 +43,6 @@ def script_file():
     return FileResponse("script.js")
 
 
+# Must stay at the very end of the file
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=8000)
