@@ -1,0 +1,5 @@
+/* Most of the design comes from Bootstrap. */
+
+th {
+    white-space: nowrap;   /* keep table headings on one line */
+}
